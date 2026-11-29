@@ -15,8 +15,6 @@
       }
     </nav>
     <div class="user-info">
-      <div class="user-name">{{ currentUser.displayName }}</div>
-      <div class="user-roles">{{ currentUser.roles.join(', ') }}</div>
       <button type="button" (click)="currentUser.logout()">Cerrar sesión</button>
     </div>
   </header>
