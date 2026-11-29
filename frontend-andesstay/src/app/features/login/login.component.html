@@ -1,34 +1,54 @@
 <div class="login-screen">
   <div class="hero">
     <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" class="hero-illustration">
-      <rect width="600" height="800" fill="url(#sky)" />
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#e7cdb0" />
-          <stop offset="55%" stop-color="#d9b98f" />
-          <stop offset="100%" stop-color="#8a9b7c" />
+        <linearGradient id="skySunset" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffd59a" />
+          <stop offset="45%" stop-color="#f4a26f" />
+          <stop offset="100%" stop-color="#6ba88a" />
         </linearGradient>
       </defs>
-      <circle cx="460" cy="150" r="70" fill="#f3e2c8" opacity="0.9" />
+      <rect width="600" height="800" fill="url(#skySunset)" />
+      <circle cx="455" cy="140" r="110" fill="#fff2c8" opacity="0.2" />
+      <circle cx="455" cy="140" r="76" fill="#fff6d6" />
+      <g fill="#fff8ec" opacity="0.6">
+        <ellipse cx="120" cy="130" rx="60" ry="16" />
+        <ellipse cx="165" cy="116" rx="38" ry="12" />
+        <ellipse cx="330" cy="80" rx="44" ry="13" />
+      </g>
       <!-- Cordillera -->
-      <polygon points="0,420 120,260 220,400 320,220 430,410 520,300 600,420 600,800 0,800" fill="#6b7d5e" opacity="0.9" />
-      <polygon points="0,480 150,350 260,470 380,320 500,470 600,400 600,800 0,800" fill="#586b4d" />
-      <polygon points="90,262 120,260 150,320 90,320" fill="#f4efe6" opacity="0.85" />
-      <polygon points="300,222 320,220 350,290 290,290" fill="#f4efe6" opacity="0.85" />
+      <polygon points="0,440 130,272 240,420 350,228 470,430 540,318 600,440 600,800 0,800" fill="#9a7bb8" opacity="0.85" />
+      <polygon points="0,500 160,362 280,490 400,336 520,486 600,410 600,800 0,800" fill="#5f9175" />
+      <polygon points="100,277 130,272 162,330 100,330" fill="#fff8ea" opacity="0.9" />
+      <polygon points="330,232 350,228 384,292 326,292" fill="#fff8ea" opacity="0.9" />
+      <polygon points="520,322 540,318 570,370 510,370" fill="#fff8ea" opacity="0.75" />
+      <rect y="480" width="600" height="320" fill="#4e8a63" />
+      <path d="M0 560 Q200 525 400 565 T600 550 L600 800 L0 800 Z" fill="#396f4e" />
       <!-- Lodge -->
-      <g transform="translate(210,560)">
-        <polygon points="0,60 90,0 180,60" fill="#4d3d2c" />
-        <rect x="15" y="60" width="150" height="110" fill="#6b5642" />
-        <rect x="60" y="110" width="35" height="60" fill="#3a3226" />
-        <rect x="105" y="90" width="30" height="30" fill="#e7cdb0" opacity="0.9" />
-        <rect x="0" y="55" width="180" height="10" fill="#3a3226" />
+      <g transform="translate(200,590)">
+        <polygon points="0,70 100,0 200,70" fill="#b6573a" />
+        <polygon points="12,66 100,12 188,66" fill="#d9743f" />
+        <rect x="18" y="70" width="164" height="124" fill="#f0c68f" />
+        <rect x="72" y="124" width="40" height="70" fill="#6b4429" />
+        <rect x="120" y="104" width="34" height="34" fill="#ffe08a" stroke="#6b4429" stroke-width="5" />
+        <rect x="28" y="104" width="34" height="34" fill="#ffe08a" stroke="#6b4429" stroke-width="5" />
+        <rect x="0" y="64" width="200" height="10" fill="#7a3f2c" />
       </g>
       <!-- Arboles -->
-      <g fill="#4d5f43">
-        <polygon points="90,650 70,720 110,720" />
-        <polygon points="90,630 65,700 115,700" />
-        <polygon points="470,640 448,715 492,715" />
-        <polygon points="470,615 442,695 498,695" />
+      <g fill="#255a3d">
+        <polygon points="90,690 62,780 118,780" />
+        <polygon points="90,650 55,750 125,750" />
+        <polygon points="480,670 452,770 508,770" />
+        <polygon points="480,630 445,740 515,740" />
+      </g>
+      <g fill="#ffd166">
+        <circle cx="150" cy="740" r="6" />
+        <circle cx="410" cy="760" r="6" />
+        <circle cx="540" cy="720" r="5" />
+      </g>
+      <g fill="#f4978e">
+        <circle cx="60" cy="760" r="5" />
+        <circle cx="560" cy="770" r="5" />
       </g>
     </svg>
     <div class="hero-caption">

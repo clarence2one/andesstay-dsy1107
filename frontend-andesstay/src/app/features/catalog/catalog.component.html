@@ -74,7 +74,7 @@
             <h3>{{ u.code }}</h3>
             <span class="status-badge" [class.status-off]="!u.active">{{ u.active ? 'Activa' : 'Inactiva' }}</span>
           </div>
-          <p class="unit-meta">Capacidad {{ u.capacity }} · ${{ u.nightlyRate | number: '1.0-0' }} / noche</p>
+          <p class="unit-meta">Capacidad {{ u.capacity }} · <span class="unit-price">${{ u.nightlyRate | number: '1.0-0' }} / noche</span></p>
 
           @if (editingId === u.id) {
             <div class="edit-form">

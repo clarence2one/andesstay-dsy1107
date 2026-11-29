@@ -30,7 +30,8 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  background: var(--color-bg);
+  background: linear-gradient(120deg, var(--color-gold-light), var(--color-primary-light));
+  border: 1px solid #ecd59a;
   border-radius: var(--radius);
   padding: 0.9rem 1.1rem;
   margin-bottom: 1.25rem;
@@ -38,7 +39,7 @@
   strong {
     font-family: var(--font-heading);
     font-size: 1.3rem;
-    color: var(--color-primary-dark);
+    color: var(--color-accent);
   }
 }
 
@@ -82,10 +83,11 @@ fieldset {
   height: 52px;
   line-height: 52px;
   border-radius: 50%;
-  background: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-gold));
   color: #fff;
   font-size: 1.6rem;
   margin: 0 auto;
+  box-shadow: 0 6px 16px rgba(224, 122, 63, 0.35);
 }
 
 .subtitle {

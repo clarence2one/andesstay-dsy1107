@@ -18,8 +18,9 @@
 }
 
 .unit-summary-card {
-  background: var(--color-surface);
+  background: linear-gradient(160deg, var(--color-surface), var(--color-sky-light));
   border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-sky);
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
@@ -42,7 +43,7 @@
 }
 
 .detail-panel {
-  background: var(--color-surface);
+  background: linear-gradient(155deg, var(--color-surface), var(--color-accent-light));
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-soft);

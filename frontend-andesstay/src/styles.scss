@@ -1,39 +1,47 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  // Paleta tierra: beige cálido de fondo, verde salvia como color primario,
-  // terracota como acento. Pensada para una marca de hospedaje boutique.
-  --color-bg: #faf6ee;
-  --color-bg-alt: #f1e9d8;
-  --color-surface: #fffdf8;
-  --color-border: #e6dcc4;
-  --color-border-strong: #d5c9a8;
+  // Paleta AndesStay: verde esmeralda, terracota, cielo, oro y ciruela.
+  --color-bg: #fffaf2;
+  --color-bg-alt: #f3e9d6;
+  --color-surface: #fffdfa;
+  --color-border: #e9dcc4;
+  --color-border-strong: #d8c6a4;
 
-  --color-text: #3a3226;
-  --color-text-muted: #7c7362;
+  --color-text: #2e2a24;
+  --color-text-muted: #7a705f;
 
-  --color-primary: #5f7a5a;
-  --color-primary-dark: #435a40;
-  --color-primary-light: #dde7d7;
+  --color-primary: #2f8f5b;
+  --color-primary-dark: #1f6b45;
+  --color-primary-light: #dcf3e4;
 
-  --color-accent: #b97a56;
-  --color-accent-light: #f3e2d3;
+  --color-accent: #e07a3f;
+  --color-accent-light: #ffe6d2;
 
-  --color-success-text: #3f6b3f;
-  --color-success-bg: #e7f0e3;
-  --color-success-border: #c7dcc0;
+  --color-sky: #2f86c9;
+  --color-sky-light: #dceffb;
+  --color-gold: #d59a24;
+  --color-gold-light: #fdf1cf;
+  --color-plum: #7a58ad;
+  --color-plum-light: #efe6fa;
+  --color-rose: #d95f76;
+  --color-rose-light: #fde5eb;
 
-  --color-error-text: #9c4a3a;
-  --color-error-bg: #f8e9e4;
-  --color-error-border: #ecd0c4;
+  --color-success-text: #1f6b45;
+  --color-success-bg: #dcf3e4;
+  --color-success-border: #a8d9ba;
+
+  --color-error-text: #b04352;
+  --color-error-bg: #fde5eb;
+  --color-error-border: #f3bcc7;
 
   --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 18px;
-  --shadow-soft: 0 2px 10px rgba(58, 50, 38, 0.06);
-  --shadow-medium: 0 10px 28px rgba(58, 50, 38, 0.11);
-  --shadow-lift: 0 16px 36px rgba(58, 50, 38, 0.16);
-  --ring: 0 0 0 3px rgba(95, 122, 90, 0.18);
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-soft: 0 3px 12px rgba(58, 50, 38, 0.07);
+  --shadow-medium: 0 12px 30px rgba(58, 50, 38, 0.13);
+  --shadow-lift: 0 18px 40px rgba(58, 50, 38, 0.18);
+  --ring: 0 0 0 3px rgba(47, 143, 91, 0.22);
 
   --font-heading: 'Fraunces', Georgia, serif;
   --font-body: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -55,21 +63,23 @@ body {
   line-height: 1.5;
   color: var(--color-text);
   background:
-    radial-gradient(circle at 1px 1px, rgba(95, 122, 90, 0.075) 1px, transparent 0) 0 0 / 26px 26px,
-    radial-gradient(circle at 8% -12%, rgba(95, 122, 90, 0.13), transparent 32rem),
-    radial-gradient(circle at 94% 2%, rgba(185, 122, 86, 0.1), transparent 28rem),
+    radial-gradient(circle at 1px 1px, rgba(47, 143, 91, 0.09) 1px, transparent 0) 0 0 / 26px 26px,
+    radial-gradient(circle at 4% -8%, rgba(47, 143, 91, 0.2), transparent 30rem),
+    radial-gradient(circle at 96% 2%, rgba(224, 122, 63, 0.18), transparent 28rem),
+    radial-gradient(circle at 8% 98%, rgba(122, 88, 173, 0.14), transparent 30rem),
+    radial-gradient(circle at 92% 92%, rgba(213, 154, 36, 0.16), transparent 26rem),
     var(--color-bg);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-primary-light);
+  background: var(--color-accent-light);
   color: var(--color-primary-dark);
 }
 
 :focus-visible {
-  outline: 3px solid rgba(95, 122, 90, 0.45);
+  outline: 3px solid rgba(47, 143, 91, 0.5);
   outline-offset: 2px;
 }
 
@@ -77,9 +87,9 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--color-text);
+  color: var(--color-primary-dark);
 }
 
 h1 {
@@ -96,11 +106,12 @@ h1 {
 
 .content h1::before {
   content: '';
-  width: 4px;
-  height: 2rem;
+  width: 5px;
+  height: 2.1rem;
   flex: 0 0 auto;
   border-radius: 999px;
-  background: linear-gradient(180deg, var(--color-accent), var(--color-primary));
+  background: linear-gradient(180deg, var(--color-gold), var(--color-accent) 55%, var(--color-primary));
+  box-shadow: 0 3px 10px rgba(224, 122, 63, 0.28);
 }
 
 h2 {
@@ -131,17 +142,18 @@ h3 {
   padding: 0.7rem 1.1rem;
   border-radius: var(--radius);
   box-shadow: var(--shadow-soft);
+  font-weight: 500;
 }
 
 .error {
   color: var(--color-error-text);
-  background: var(--color-error-bg);
+  background: linear-gradient(120deg, var(--color-error-bg), #fff4f6);
   border: 1px solid var(--color-error-border);
 }
 
 .success {
   color: var(--color-success-text);
-  background: var(--color-success-bg);
+  background: linear-gradient(120deg, var(--color-success-bg), #f3fbf5);
   border: 1px solid var(--color-success-border);
 }
 
@@ -153,9 +165,12 @@ h3 {
 }
 
 .card {
+  --card-accent: var(--color-primary);
+  --card-soft: var(--color-primary-light);
+
   position: relative;
   overflow: hidden;
-  background: var(--color-surface);
+  background: linear-gradient(155deg, var(--color-surface) 58%, var(--card-soft));
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 1.4rem 1.5rem;
@@ -170,41 +185,41 @@ h3 {
     content: '';
     position: absolute;
     inset: 0 auto 0 0;
-    width: 3px;
-    background: linear-gradient(180deg, var(--color-accent), var(--color-primary));
+    width: 4px;
+    background: linear-gradient(180deg, var(--card-accent), var(--color-gold));
   }
 
   &::after {
     content: '';
     position: absolute;
-    width: 110px;
-    height: 110px;
-    right: -42px;
-    top: -46px;
+    width: 130px;
+    height: 130px;
+    right: -48px;
+    top: -52px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(185, 122, 86, 0.14), transparent 68%);
+    background: radial-gradient(circle, rgba(213, 154, 36, 0.2), transparent 68%);
     pointer-events: none;
   }
 
   &:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-border-strong);
+    transform: translateY(-3px);
+    border-color: var(--card-accent);
     box-shadow: var(--shadow-medium);
   }
 
   .card-label {
     color: var(--color-text-muted);
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .card-value {
     font-family: var(--font-heading);
     font-size: clamp(1.7rem, 2.4vw, 2.15rem);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.03em;
-    color: var(--color-primary-dark);
+    color: var(--card-accent);
   }
 
   ul {
@@ -213,6 +228,26 @@ h3 {
     font-size: 0.9rem;
     color: var(--color-text);
   }
+}
+
+.card:nth-child(4n + 1) {
+  --card-accent: var(--color-primary);
+  --card-soft: var(--color-primary-light);
+}
+
+.card:nth-child(4n + 2) {
+  --card-accent: var(--color-accent);
+  --card-soft: var(--color-accent-light);
+}
+
+.card:nth-child(4n + 3) {
+  --card-accent: var(--color-sky);
+  --card-soft: var(--color-sky-light);
+}
+
+.card:nth-child(4n + 4) {
+  --card-accent: var(--color-plum);
+  --card-soft: var(--color-plum-light);
 }
 
 table {
@@ -234,23 +269,24 @@ table {
   }
 
   th {
-    background: linear-gradient(180deg, #f7f0e2, var(--color-bg-alt));
-    font-weight: 600;
-    color: var(--color-text-muted);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-sky));
+    font-weight: 700;
+    color: #fffdfa;
     text-transform: uppercase;
     font-size: 0.74rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
   }
 
   td:first-child {
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--color-primary-dark);
   }
 
   tbody tr {
     transition: background 0.15s ease;
 
     &:nth-child(even) {
-      background: rgba(255, 255, 255, 0.38);
+      background: rgba(220, 243, 228, 0.32);
     }
 
     &:last-child td {
@@ -258,32 +294,46 @@ table {
     }
 
     &:hover {
-      background: rgba(221, 231, 215, 0.6);
+      background: rgba(220, 243, 228, 0.75);
     }
   }
 }
 
 .status-badge {
+  position: relative;
   display: inline-block;
-  padding: 0.25rem 0.7rem;
+  padding: 0.28rem 0.75rem 0.28rem 1.5rem;
   border-radius: 999px;
-  border: 1px solid rgba(67, 90, 64, 0.14);
-  background: var(--color-primary-light);
-  color: var(--color-primary-dark);
+  border: 1px solid var(--color-success-border);
+  background: linear-gradient(135deg, #edf8f1, var(--color-success-bg));
+  color: var(--color-success-text);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(67, 90, 64, 0.08);
+  box-shadow: 0 2px 7px rgba(47, 143, 91, 0.12);
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(47, 143, 91, 0.14);
+  }
 }
 
 .form-panel {
   position: relative;
   overflow: hidden;
-  background: var(--color-surface);
+  background: linear-gradient(160deg, var(--color-surface), #fff7ec);
   border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-accent);
+  border-top: 4px solid var(--color-accent);
   border-radius: var(--radius);
   padding: 1.5rem;
   box-shadow: var(--shadow-soft);
@@ -298,7 +348,7 @@ table {
     right: -70px;
     top: -95px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(185, 122, 86, 0.13), transparent 68%);
+    background: radial-gradient(circle, rgba(122, 88, 173, 0.16), transparent 68%);
     pointer-events: none;
   }
 
@@ -318,7 +368,7 @@ table {
       flex-direction: column;
       gap: 0.4rem;
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--color-text-muted);
       flex: 1;
       min-width: 160px;
@@ -352,22 +402,22 @@ table {
 button.primary,
 a.primary {
   display: inline-block;
-  background: linear-gradient(180deg, #6b8765, var(--color-primary));
+  background: linear-gradient(135deg, #3aa76a, var(--color-primary-dark));
   color: white;
   border: 1px solid var(--color-primary-dark);
   padding: 0.72rem 1.45rem;
   border-radius: 999px;
   cursor: pointer;
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(67, 90, 64, 0.22);
+  box-shadow: 0 5px 15px rgba(47, 143, 91, 0.3);
   transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
 
   &:hover {
-    filter: brightness(1.04);
+    filter: brightness(1.06);
     transform: translateY(-1px);
-    box-shadow: 0 7px 16px rgba(67, 90, 64, 0.26);
+    box-shadow: 0 8px 20px rgba(47, 143, 91, 0.38);
   }
 
   &:active {
@@ -385,21 +435,21 @@ a.primary {
 }
 
 button.secondary {
-  background: var(--color-surface);
-  color: var(--color-primary-dark);
-  border: 1px solid var(--color-border-strong);
+  background: linear-gradient(135deg, #fffdfa, var(--color-plum-light));
+  color: var(--color-plum);
+  border: 1px solid #d8c6ec;
   padding: 0.5rem 1rem;
   border-radius: 999px;
   cursor: pointer;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   margin-right: 0.35rem;
-  box-shadow: 0 2px 6px rgba(58, 50, 38, 0.05);
+  box-shadow: 0 2px 6px rgba(122, 88, 173, 0.1);
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 
   &:hover {
-    background: var(--color-primary-light);
-    border-color: var(--color-primary);
+    background: var(--color-plum-light);
+    border-color: var(--color-plum);
     transform: translateY(-1px);
   }
 }
@@ -419,12 +469,17 @@ button.secondary {
 
 .amenity-tag {
   display: inline-block;
-  padding: 0.2rem 0.6rem;
+  padding: 0.22rem 0.65rem;
   border-radius: 999px;
-  border: 1px solid rgba(185, 122, 86, 0.22);
-  background: var(--color-accent-light);
-  color: var(--color-accent);
+  border: 1px solid rgba(224, 122, 63, 0.25);
+  background: linear-gradient(135deg, var(--color-accent-light), #fff6ec);
+  color: #a8511f;
   font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(224, 122, 63, 0.1);
+}
+
+a {
+  color: var(--color-sky);
   font-weight: 600;
-  box-shadow: 0 2px 6px rgba(185, 122, 86, 0.08);
 }
