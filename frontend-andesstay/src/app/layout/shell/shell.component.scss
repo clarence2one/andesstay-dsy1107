@@ -85,11 +85,11 @@
     font-size: 0.85rem;
 
     button {
-      background: transparent;
+      background: rgba(255, 253, 248, 0.7);
       color: var(--color-text-muted);
       border: 1px solid var(--color-border-strong);
-      border-radius: var(--radius-sm);
-      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
       cursor: pointer;
       font-size: 0.85rem;
       font-weight: 500;
@@ -110,6 +110,12 @@
   max-width: 1280px;
   margin: 0 auto;
   padding: 2.25rem clamp(1rem, 3vw, 2rem) 4rem;
+  animation: pageEnter 0.32s ease both;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 760px) {

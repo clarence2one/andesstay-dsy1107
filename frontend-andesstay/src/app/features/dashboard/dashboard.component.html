@@ -1,5 +1,32 @@
-<h1>Dashboard</h1>
-<p class="subtitle">Bienvenido, {{ currentUser.displayName }} ({{ currentUser.roles.join(', ') || 'sin rol asignado' }})</p>
+<section class="dashboard-hero">
+  <svg class="hero-scene" viewBox="0 0 420 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="336" cy="52" r="38" fill="#f6d9a8" opacity="0.85" />
+    <polygon points="0,180 92,78 172,180" fill="#8aa17e" opacity="0.9" />
+    <polygon points="108,180 214,52 330,180" fill="#6f8a67" />
+    <polygon points="248,180 340,94 420,180" fill="#5b7454" />
+    <polygon points="170,86 190,114 148,114" fill="#f7efe0" opacity="0.9" />
+    <polygon points="204,66 226,98 182,98" fill="#f7efe0" opacity="0.9" />
+    <rect y="174" width="420" height="46" fill="#4b6445" />
+    <g transform="translate(150,118)">
+      <polygon points="0,48 60,0 120,48" fill="#3c2f24" />
+      <rect x="12" y="48" width="96" height="56" fill="#6b5642" />
+      <rect x="48" y="70" width="24" height="34" fill="#2f2a20" />
+      <rect x="82" y="58" width="18" height="18" fill="#f6d9a8" />
+    </g>
+    <g fill="#3f5a3a">
+      <polygon points="44,210 22,152 66,152" />
+      <polygon points="382,210 360,148 404,148" />
+    </g>
+  </svg>
+  <div class="hero-text">
+    <span class="hero-eyebrow">Panel AndesStay</span>
+    <h1>Dashboard</h1>
+    <p>Reservas, disponibilidad e indicadores en un solo lugar.</p>
+  </div>
+  <div class="hero-side">
+    <span class="hero-mark">A</span>
+  </div>
+</section>
 
 @if (accessDeniedSection) {
   <p class="error">Tu rol no tiene permiso para acceder a "{{ accessDeniedSection }}".</p>
@@ -13,18 +40,30 @@
   <h2>Resumen de reservas</h2>
   <section class="cards">
     <div class="card">
+      <span class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18" /></svg>
+      </span>
       <span class="card-label">Total de reservas</span>
       <span class="card-value">{{ statusSummary.total }}</span>
     </div>
     <div class="card">
+      <span class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+      </span>
       <span class="card-label">Pendientes</span>
       <span class="card-value">{{ statusSummary.pending }}</span>
     </div>
     <div class="card">
+      <span class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M9 9l6 6M15 9l-6 6" /></svg>
+      </span>
       <span class="card-label">Canceladas</span>
       <span class="card-value">{{ statusSummary.cancelled }}</span>
     </div>
     <div class="card">
+      <span class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 13l3 3 5-6" /></svg>
+      </span>
       <span class="card-label">Con checkout</span>
       <span class="card-value">{{ statusSummary.checkedOut }}</span>
     </div>
@@ -34,16 +73,25 @@
     <h2>Indicadores (últimas 24h)</h2>
     <section class="cards">
       <div class="card">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8l9-5 9 5v10M3 18h18M8 18v-5h8v5" /></svg>
+        </span>
         <span class="card-label">Ocupación activa</span>
         <span class="card-value">{{ kpis?.activeOccupancy ?? 0 }}</span>
       </div>
       <div class="card">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+        </span>
         <span class="card-label">Tiempo de ciclo promedio</span>
         <span class="card-value">
           {{ kpis?.avgCycleTimeMinutes != null ? (kpis!.avgCycleTimeMinutes | number: '1.0-0') + ' min' : 'Sin datos' }}
         </span>
       </div>
       <div class="card">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18V9M11 18V5M17 18V12M3 18h18" /></svg>
+        </span>
         <span class="card-label">Reservas por hora</span>
         <ul>
           @for (bucket of kpis?.reservationsPerHour; track bucket.hour) {
@@ -84,3 +132,12 @@
     </table>
   </section>
 }
+
+<section class="dashboard-note">
+  <img src="/images/cabana.svg" alt="Cabaña entre montañas" />
+  <div class="note-copy">
+    <span class="note-kicker">AndesStay · Hospedaje boutique</span>
+    <p>Cada reserva queda registrada y lista para tu equipo.</p>
+  </div>
+  <span class="note-mark">A</span>
+</section>
