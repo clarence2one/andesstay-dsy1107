@@ -31,9 +31,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleBodyValidation(BindException ex) {
         Map<String, String> errors = new LinkedHashMap<>();
         for (FieldError error : ex.getBindingResult().getFieldErrors()) {
-            errors.putIfAbsent(error.getField(), error.getDefaultMessage());
+            merge(errors, error.getField(), error.getDefaultMessage());
         }
-        ex.getBindingResult().getGlobalErrors().forEach(error -> errors.putIfAbsent(error.getObjectName(), error.getDefaultMessage()));
+        ex.getBindingResult().getGlobalErrors().forEach(error -> merge(errors, error.getObjectName(), error.getDefaultMessage()));
         return badRequest(errors);
     }
 
@@ -43,9 +43,14 @@ public class GlobalExceptionHandler {
         Map<String, String> errors = new LinkedHashMap<>();
         ex.getParameterValidationResults().forEach(result -> {
             String parameter = result.getMethodParameter().getParameterName();
-            result.getResolvableErrors().forEach(error -> errors.putIfAbsent(String.valueOf(parameter), error.getDefaultMessage()));
+            result.getResolvableErrors().forEach(error -> merge(errors, String.valueOf(parameter), error.getDefaultMessage()));
         });
         return badRequest(errors);
+    }
+
+    /** Acumula los mensajes de un mismo campo en lugar de quedarse con el primero. */
+    private static void merge(Map<String, String> errors, String field, String message) {
+        errors.merge(field, message, (previous, incoming) -> previous + "; " + incoming);
     }
 
     /** JSON mal formado o valor que no se puede convertir (p.ej. un OffsetTarget desconocido). */

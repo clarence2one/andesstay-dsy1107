@@ -1,0 +1,25 @@
+# Perfil de pruebas: base H2 en memoria y Kafka/Streams detenidos.
+# La configuracion de produccion (Oracle, Azure AD, Kafka) queda en application.yml.
+spring:
+  datasource:
+    url: jdbc:h2:mem:andesstay_report;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  kafka:
+    listener:
+      auto-startup: false
+    admin:
+      auto-create: false
+      fail-fast: false
+    streams:
+      auto-startup: false
+
+andesstay:
+  kafka:
+    audit-listener-auto-startup: false
