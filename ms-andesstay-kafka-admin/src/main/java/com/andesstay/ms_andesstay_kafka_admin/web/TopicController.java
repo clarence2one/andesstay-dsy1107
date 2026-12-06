@@ -28,7 +28,8 @@ import java.util.List;
  *   <li>GET    /api/kafka/topics                    lista con particiones y replicas (200)</li>
  *   <li>GET    /api/kafka/topics/{name}             describe con configuraciones (404 si no existe)</li>
  *   <li>PATCH  /api/kafka/topics/{name}/configs     modifica configuraciones de forma incremental (200)</li>
- *   <li>DELETE /api/kafka/topics/{name}             elimina (204; 404 si no existe; 409 si es del sistema)</li>
+ *   <li>DELETE /api/kafka/topics/{name}/configs/{config}  elimina una configuracion (200)</li>
+ *   <li>DELETE /api/kafka/topics/{name}             elimina el topico (204; 404 si no existe; 409 si es del sistema)</li>
  * </ul>
  */
 @RestController
@@ -64,6 +65,14 @@ public class TopicController {
             message = ResourceNames.TOPIC_NAME_MESSAGE) String name,
                                       @Valid @RequestBody UpdateTopicConfigRequest request) {
         return kafkaAdminService.updateTopicConfig(name, request);
+    }
+
+    @DeleteMapping("/{name}/configs/{config}")
+    public TopicResponse deleteConfig(@PathVariable @Pattern(regexp = ResourceNames.TOPIC_NAME_REGEX,
+            message = ResourceNames.TOPIC_NAME_MESSAGE) String name,
+                                      @PathVariable @Pattern(regexp = ResourceNames.CONFIG_KEY_REGEX,
+                                              message = ResourceNames.CONFIG_KEY_MESSAGE) String config) {
+        return kafkaAdminService.deleteTopicConfig(name, config);
     }
 
     @DeleteMapping("/{name}")

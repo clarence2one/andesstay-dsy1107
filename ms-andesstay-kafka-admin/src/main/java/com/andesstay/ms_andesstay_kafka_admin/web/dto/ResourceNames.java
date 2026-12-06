@@ -16,6 +16,11 @@ public final class ResourceNames {
     public static final String GROUP_ID_MESSAGE =
             "solo puede tener letras, numeros, '.', '_' o '-' (1 a 200 caracteres) y empezar por letra o numero";
 
+    /** Claves de configuracion de Kafka: por ejemplo "retention.ms" o "cleanup.policy". */
+    public static final String CONFIG_KEY_REGEX = "^[A-Za-z0-9._-]{1,200}$";
+    public static final String CONFIG_KEY_MESSAGE =
+            "solo puede tener letras, numeros, '.', '_' o '-' (1 a 200 caracteres)";
+
     private ResourceNames() {
     }
 }

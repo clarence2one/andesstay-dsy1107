@@ -96,6 +96,8 @@ class KafkaAdminControllersTest {
                 new TopicResponse("it.demo", 3, 1, false, Map.of("retention.ms", "3600000")));
         when(service.updateTopicConfig(eq("it.demo"), any())).thenReturn(
                 new TopicResponse("it.demo", 3, 1, false, Map.of("retention.ms", "3600000")));
+        when(service.deleteTopicConfig(eq("it.demo"), eq("retention.ms"))).thenReturn(
+                new TopicResponse("it.demo", 3, 1, false, Map.of()));
 
         mvc.perform(post("/api/kafka/topics").with(admin()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"name\":\"it.demo\",\"partitions\":3,\"replicationFactor\":1}"))
@@ -117,6 +119,11 @@ class KafkaAdminControllersTest {
                         .content("{\"configs\":{\"retention.ms\":\"3600000\"}}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.configs['retention.ms']").value("3600000"));
+
+        mvc.perform(delete("/api/kafka/topics/it.demo/configs/retention.ms").with(admin()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.configs").isEmpty());
+        verify(service).deleteTopicConfig("it.demo", "retention.ms");
 
         mvc.perform(delete("/api/kafka/topics/it.demo").with(admin()))
                 .andExpect(status().isNoContent());

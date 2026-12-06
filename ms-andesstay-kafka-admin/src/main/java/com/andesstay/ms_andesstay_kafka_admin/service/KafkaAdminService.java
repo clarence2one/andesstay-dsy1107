@@ -140,6 +140,26 @@ public class KafkaAdminService {
         return describeTopic(name);
     }
 
+    /**
+     * Elimina una configuracion puntual del topico: la clave vuelve al valor por defecto del
+     * broker. Es un incrementalAlterConfigs con AlterConfigOp.OpType.DELETE sobre esa clave.
+     */
+    public TopicResponse deleteTopicConfig(String name, String configKey) {
+        requireNotProtected(name, "modificar");
+        requireTopic(name);
+        if (configKey == null || configKey.isBlank()) {
+            throw new IllegalArgumentException("La clave de configuracion es obligatoria");
+        }
+
+        ConfigResource resource = new ConfigResource(ConfigResource.Type.TOPIC, name);
+        AlterConfigOp delete = new AlterConfigOp(new ConfigEntry(configKey, ""),
+                AlterConfigOp.OpType.DELETE);
+        await(adminClient.incrementalAlterConfigs(Map.of(resource, List.of(delete))).all(),
+                "eliminar la configuracion " + configKey + " de " + name);
+        log.info("Configuracion eliminada: {} ({})", name, configKey);
+        return describeTopic(name);
+    }
+
     /** Elimina el topico. Los topicos de la topologia del sistema se rechazan con 409. */
     public void deleteTopic(String name) {
         requireNotProtected(name, "eliminar");
