@@ -64,4 +64,21 @@
       }
     </tbody>
   </table>
+
+  <h2>KPIs en tiempo real (Kafka Streams)</h2>
+  <p class="subtitle">Conteo de reservas por unidad en ventanas de 1 minuto, leído del state store de la topología.</p>
+  <table>
+    <thead><tr><th>Unidad</th><th>Ventana</th><th>Reservas</th></tr></thead>
+    <tbody>
+      @for (kpi of streamKpis; track kpi.unitId + '-' + kpi.windowStart) {
+        <tr>
+          <td>{{ kpi.unitId }}</td>
+          <td>{{ kpi.windowStart | date: 'HH:mm' }}–{{ kpi.windowEnd | date: 'HH:mm' }}</td>
+          <td>{{ kpi.reservations }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="3">Sin eventos en la ventana actual. Crea una reserva para poblar la topología.</td></tr>
+      }
+    </tbody>
+  </table>
 }

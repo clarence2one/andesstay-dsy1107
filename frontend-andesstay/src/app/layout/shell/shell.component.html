@@ -7,6 +7,12 @@
       @if (currentUser.hasAnyRole('Admin', 'Operador')) {
         <a routerLink="/catalog" routerLinkActive="active">Catálogo</a>
       }
+      @if (currentUser.hasAnyRole('Admin', 'Auditor')) {
+        <a routerLink="/audit" routerLinkActive="active">Auditoría</a>
+      }
+      @if (currentUser.hasAnyRole('Admin')) {
+        <a routerLink="/reports" routerLinkActive="active">Reportería</a>
+      }
     </nav>
     <div class="user-info">
       <button type="button" (click)="currentUser.logout()">Cerrar sesión</button>

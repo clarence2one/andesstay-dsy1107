@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { KpisResponse, TopUnitResponse } from '../models/report.model';
+import { KpisResponse, ReservationKpi, TopUnitResponse } from '../models/report.model';
 
 @Injectable({ providedIn: 'root' })
 export class ReportService {
@@ -17,5 +17,9 @@ export class ReportService {
   topUnits(range = 'last7d', limit = 10): Observable<TopUnitResponse[]> {
     const params = new HttpParams().set('range', range).set('limit', String(limit));
     return this.http.get<TopUnitResponse[]>(`${this.baseUrl}/top-units`, { params });
+  }
+
+  streamKpis(): Observable<ReservationKpi[]> {
+    return this.http.get<ReservationKpi[]>(`${this.baseUrl}/stream-kpis`);
   }
 }

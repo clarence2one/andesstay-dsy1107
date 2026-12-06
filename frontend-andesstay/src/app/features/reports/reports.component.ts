@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ReportService } from '../../core/services/report.service';
-import { KpisResponse, TopUnitResponse } from '../../core/models/report.model';
+import { KpisResponse, ReservationKpi, TopUnitResponse } from '../../core/models/report.model';
 
 @Component({
   selector: 'app-reports',
@@ -14,6 +14,7 @@ import { KpisResponse, TopUnitResponse } from '../../core/models/report.model';
 export class ReportsComponent implements OnInit {
   kpis: KpisResponse | null = null;
   topUnits: TopUnitResponse[] = [];
+  streamKpis: ReservationKpi[] = [];
   loading = true;
   errorMessage = '';
   kpisRange = 'last24h';
@@ -39,6 +40,13 @@ export class ReportsComponent implements OnInit {
       },
       error: () => {
         this.errorMessage = 'No se pudieron cargar las unidades más demandadas.';
+        this.loading = false;
+      },
+    });
+    this.reportService.streamKpis().subscribe({
+      next: (streamKpis) => (this.streamKpis = streamKpis),
+      error: () => {
+        this.errorMessage = 'No se pudieron cargar los KPIs en tiempo real (Kafka Streams).';
         this.loading = false;
       },
     });

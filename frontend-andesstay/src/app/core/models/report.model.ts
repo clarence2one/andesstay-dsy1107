@@ -14,3 +14,10 @@ export interface TopUnitResponse {
   unitId: number;
   reservations: number;
 }
+
+export interface ReservationKpi {
+  unitId: string;
+  windowStart: number;
+  windowEnd: number;
+  reservations: number;
+}
