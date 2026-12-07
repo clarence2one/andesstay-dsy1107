@@ -18,9 +18,16 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void {
     this.msalService.instance.initialize().then(() => {
-      this.msalService.instance.handleRedirectPromise().then((result) => {
-        this.setActiveAccount(result);
-      });
+      // El redirect de Azure AD lo procesa el MsalGuard (handleRedirectObservable).
+      // Llamar handleRedirectPromise aqui tambien provocaba una carrera: al volver del
+      // login a veces se aterrizaba en /login y habia que apretar "Iniciar sesion" dos
+      // veces. Aqui solo dejamos una cuenta activa si ya hay una guardada en cache.
+      if (!this.msalService.instance.getActiveAccount()) {
+        const accounts = this.msalService.instance.getAllAccounts();
+        if (accounts.length > 0) {
+          this.msalService.instance.setActiveAccount(accounts[0]);
+        }
+      }
     });
 
     this.msalBroadcastService.msalSubject$
