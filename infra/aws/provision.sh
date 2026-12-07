@@ -171,6 +171,22 @@ else
     --target "integrations/$API_INT_ID" --authorization-type JWT --authorizer-id "$AUTH_ID" >/dev/null
 fi
 
+# La ruta raiz "ANY /" se crea con una integracion sin barra final (http://<eip>:8081), lo
+# que rompe el redirect de logout: al volver con "?state=..." el API Gateway devuelve 400.
+# Aseguramos la barra final para que el query string se reenvie bien.
+ROOT_ROUTE_ID=$(aws apigatewayv2 get-routes --api-id "$API_ID" --query "Items[?RouteKey=='ANY /']|[0].RouteId" --output text)
+if [ "$ROOT_ROUTE_ID" = "None" ]; then
+  ROOT_INT_ID=$(aws apigatewayv2 create-integration --api-id "$API_ID" \
+    --integration-type HTTP_PROXY --integration-method ANY \
+    --integration-uri "http://${EIP}:8081/" --payload-format-version 1.0 \
+    --query IntegrationId --output text)
+  aws apigatewayv2 create-route --api-id "$API_ID" --route-key 'ANY /' --target "integrations/$ROOT_INT_ID" >/dev/null
+else
+  ROOT_INT_ID=$(aws apigatewayv2 get-routes --api-id "$API_ID" --query "Items[?RouteKey=='ANY /']|[0].Target" --output text | sed 's#integrations/##')
+  aws apigatewayv2 update-integration --api-id "$API_ID" --integration-id "$ROOT_INT_ID" \
+    --integration-uri "http://${EIP}:8081/" >/dev/null
+fi
+
 API_URL=$(aws apigatewayv2 get-api --api-id "$API_ID" --query ApiEndpoint --output text)
 
 INFRA_PUBLIC=$(aws ec2 describe-instances --instance-ids "$INFRA_ID" --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)

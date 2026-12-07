@@ -77,6 +77,16 @@ else
   echo "Ruta protegida actualizada: ${ROUTE_ID}"
 fi
 
+# La ruta raiz "ANY /" se crea con una integracion sin barra final (http://<eip>:8081), lo
+# que rompe el redirect de logout: al volver con "?state=..." el API Gateway devuelve 400.
+ROOT_ROUTE_ID=$(aws apigatewayv2 get-routes --api-id "$API_ID" --query "Items[?RouteKey=='ANY /']|[0].RouteId" --output text)
+if [ "$ROOT_ROUTE_ID" != "None" ]; then
+  ROOT_INT_ID=$(aws apigatewayv2 get-routes --api-id "$API_ID" --query "Items[?RouteKey=='ANY /']|[0].Target" --output text | sed 's#integrations/##')
+  aws apigatewayv2 update-integration --api-id "$API_ID" --integration-id "$ROOT_INT_ID" \
+    --integration-uri "${BFF_BASE}/" >/dev/null
+  echo "Ruta raiz corregida (barra final): ${ROOT_INT_ID}"
+fi
+
 API_URL=$(aws apigatewayv2 get-api --api-id "$API_ID" --query ApiEndpoint --output text)
 echo ""
 echo "Listo. La API ahora valida JWT a nivel del API Manager:"
