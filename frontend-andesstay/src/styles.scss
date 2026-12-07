@@ -62,13 +62,7 @@ body {
   font-size: 15px;
   line-height: 1.5;
   color: var(--color-text);
-  background:
-    radial-gradient(circle at 1px 1px, rgba(47, 143, 91, 0.09) 1px, transparent 0) 0 0 / 26px 26px,
-    radial-gradient(circle at 4% -8%, rgba(47, 143, 91, 0.2), transparent 30rem),
-    radial-gradient(circle at 96% 2%, rgba(224, 122, 63, 0.18), transparent 28rem),
-    radial-gradient(circle at 8% 98%, rgba(122, 88, 173, 0.14), transparent 30rem),
-    radial-gradient(circle at 92% 92%, rgba(213, 154, 36, 0.16), transparent 26rem),
-    var(--color-bg);
+  background: linear-gradient(180deg, #fbfaf7 0%, #f6f2ea 100%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
@@ -110,8 +104,7 @@ h1 {
   height: 2.1rem;
   flex: 0 0 auto;
   border-radius: 999px;
-  background: linear-gradient(180deg, var(--color-gold), var(--color-accent) 55%, var(--color-primary));
-  box-shadow: 0 3px 10px rgba(224, 122, 63, 0.28);
+  background: var(--color-primary);
 }
 
 h2 {
@@ -147,13 +140,13 @@ h3 {
 
 .error {
   color: var(--color-error-text);
-  background: linear-gradient(120deg, var(--color-error-bg), #fff4f6);
+  background: var(--color-error-bg);
   border: 1px solid var(--color-error-border);
 }
 
 .success {
   color: var(--color-success-text);
-  background: linear-gradient(120deg, var(--color-success-bg), #f3fbf5);
+  background: var(--color-success-bg);
   border: 1px solid var(--color-success-border);
 }
 
@@ -170,7 +163,7 @@ h3 {
 
   position: relative;
   overflow: hidden;
-  background: linear-gradient(155deg, var(--color-surface) 58%, var(--card-soft));
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 1.4rem 1.5rem;
@@ -186,19 +179,7 @@ h3 {
     position: absolute;
     inset: 0 auto 0 0;
     width: 4px;
-    background: linear-gradient(180deg, var(--card-accent), var(--color-gold));
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    width: 130px;
-    height: 130px;
-    right: -48px;
-    top: -52px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(213, 154, 36, 0.2), transparent 68%);
-    pointer-events: none;
+    background: var(--card-accent);
   }
 
   &:hover {
@@ -269,9 +250,9 @@ table {
   }
 
   th {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-sky));
+    background: var(--color-primary-dark);
     font-weight: 700;
-    color: #fffdfa;
+    color: #fff;
     text-transform: uppercase;
     font-size: 0.74rem;
     letter-spacing: 0.06em;
@@ -305,14 +286,13 @@ table {
   padding: 0.28rem 0.75rem 0.28rem 1.5rem;
   border-radius: 999px;
   border: 1px solid var(--color-success-border);
-  background: linear-gradient(135deg, #edf8f1, var(--color-success-bg));
+  background: var(--color-success-bg);
   color: var(--color-success-text);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: 0 2px 7px rgba(47, 143, 91, 0.12);
 
   &::before {
     content: '';
@@ -331,26 +311,14 @@ table {
 .form-panel {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(160deg, var(--color-surface), #fff7ec);
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-top: 4px solid var(--color-accent);
+  border-top: 3px solid var(--color-primary);
   border-radius: var(--radius);
   padding: 1.5rem;
   box-shadow: var(--shadow-soft);
   margin-bottom: 1.75rem;
   max-width: 780px;
-
-  &::after {
-    content: '';
-    position: absolute;
-    width: 190px;
-    height: 190px;
-    right: -70px;
-    top: -95px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(122, 88, 173, 0.16), transparent 68%);
-    pointer-events: none;
-  }
 
   h3 {
     margin: 0 0 1rem;
@@ -402,7 +370,7 @@ table {
 button.primary,
 a.primary {
   display: inline-block;
-  background: linear-gradient(135deg, #3aa76a, var(--color-primary-dark));
+  background: var(--color-primary);
   color: white;
   border: 1px solid var(--color-primary-dark);
   padding: 0.72rem 1.45rem;
@@ -411,13 +379,13 @@ a.primary {
   font-size: 0.92rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 5px 15px rgba(47, 143, 91, 0.3);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 4px 12px rgba(47, 143, 91, 0.24);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 
   &:hover {
-    filter: brightness(1.06);
+    background: var(--color-primary-dark);
     transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(47, 143, 91, 0.38);
+    box-shadow: 0 7px 18px rgba(47, 143, 91, 0.32);
   }
 
   &:active {
@@ -435,21 +403,20 @@ a.primary {
 }
 
 button.secondary {
-  background: linear-gradient(135deg, #fffdfa, var(--color-plum-light));
-  color: var(--color-plum);
-  border: 1px solid #d8c6ec;
+  background: var(--color-surface);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-border-strong);
   padding: 0.5rem 1rem;
   border-radius: 999px;
   cursor: pointer;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-right: 0.35rem;
-  box-shadow: 0 2px 6px rgba(122, 88, 173, 0.1);
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 
   &:hover {
-    background: var(--color-plum-light);
-    border-color: var(--color-plum);
+    background: var(--color-primary-light);
+    border-color: var(--color-primary);
     transform: translateY(-1px);
   }
 }
@@ -472,11 +439,10 @@ button.secondary {
   padding: 0.22rem 0.65rem;
   border-radius: 999px;
   border: 1px solid rgba(224, 122, 63, 0.25);
-  background: linear-gradient(135deg, var(--color-accent-light), #fff6ec);
+  background: var(--color-accent-light);
   color: #a8511f;
   font-size: 0.74rem;
   font-weight: 700;
-  box-shadow: 0 2px 6px rgba(224, 122, 63, 0.1);
 }
 
 a {

@@ -15,21 +15,11 @@
   display: flex;
   align-items: center;
   gap: clamp(1rem, 2vw, 2.25rem);
-  padding: 0.85rem clamp(1rem, 3vw, 2rem);
-  background: rgba(255, 250, 242, 0.92);
+  padding: 0.8rem clamp(1rem, 3vw, 2rem);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
-  box-shadow: 0 6px 24px rgba(58, 50, 38, 0.07);
-
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 3px;
-    background: linear-gradient(90deg, var(--color-primary), var(--color-sky), var(--color-gold), var(--color-accent), var(--color-plum));
-  }
+  box-shadow: 0 4px 18px rgba(58, 50, 38, 0.06);
 
   .brand {
     display: flex;
@@ -49,12 +39,12 @@
       width: 2.1rem;
       height: 2.1rem;
       border-radius: 11px;
-      background: linear-gradient(135deg, var(--color-gold), var(--color-accent) 55%, var(--color-primary));
-      color: #fffdfa;
+      background: var(--color-primary);
+      color: #fff;
       font-family: var(--font-body);
       font-size: 0.95rem;
       font-weight: 800;
-      box-shadow: 0 4px 12px rgba(224, 122, 63, 0.35);
+      box-shadow: 0 4px 10px rgba(47, 143, 91, 0.28);
     }
   }
 
@@ -75,10 +65,10 @@
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 
       &.active {
-        color: #fffdfa;
-        background: linear-gradient(135deg, var(--color-primary), var(--color-sky));
+        color: #fff;
+        background: var(--color-primary);
         border-color: transparent;
-        box-shadow: 0 3px 10px rgba(47, 143, 91, 0.28);
+        box-shadow: 0 3px 10px rgba(47, 143, 91, 0.22);
       }
 
       &:hover {
@@ -100,21 +90,20 @@
     font-size: 0.85rem;
 
     button {
-      background: linear-gradient(135deg, #fffdfa, var(--color-rose-light));
-      color: var(--color-rose);
-      border: 1px solid #f0b9c4;
+      background: var(--color-surface);
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border-strong);
       border-radius: 999px;
       padding: 0.5rem 1rem;
       cursor: pointer;
       font-size: 0.85rem;
-      font-weight: 700;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
       &:hover {
-        background: var(--color-rose-light);
-        border-color: var(--color-rose);
-        color: #a8384d;
-        transform: translateY(-1px);
+        background: var(--color-error-bg);
+        border-color: var(--color-error-border);
+        color: var(--color-error-text);
       }
     }
   }
