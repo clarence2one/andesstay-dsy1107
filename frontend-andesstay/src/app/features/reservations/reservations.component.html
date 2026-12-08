@@ -1,5 +1,5 @@
-<h1>Reservas</h1>
-<p class="subtitle">Elige una unidad disponible, define las fechas y crea tu reserva.</p>
+<h1>Reservar</h1>
+<p class="subtitle">Elige una cabaña, define tus fechas y confirma tu reserva.</p>
 
 @if (errorMessage) {
   <p class="error">{{ errorMessage }}</p>
@@ -9,41 +9,28 @@
 }
 
 <section class="unit-picker-section">
-  <h3>1. Elige tu unidad</h3>
+  <h3>1. Elige tu cabaña</h3>
   @if (loadingUnits) {
     <p>Cargando unidades...</p>
   } @else {
     <div class="unit-picker-grid">
       @for (u of catalogUnits; track u.id) {
-        <article
+        <button
+          type="button"
           class="unit-pick-card"
           [class.selected]="selectedUnitId === u.id"
           [class.disabled]="!u.active || u.availableUnits <= 0"
           (click)="selectUnit(u)"
         >
-          <app-unit-photo [type]="u.type" [imageUrl]="u.imageUrl" />
-          <div class="unit-pick-body">
-            <div class="unit-pick-heading">
-              <h4>{{ u.code }}</h4>
-              <span class="unit-pick-price">${{ u.nightlyRate | number: '1.0-0' }} / noche</span>
-            </div>
-            <p class="unit-pick-meta">Capacidad {{ u.capacity }}</p>
-            @if (u.amenities.length > 0) {
-              <div class="amenity-tags">
-                @for (amenity of u.amenities; track amenity) {
-                  <span class="amenity-tag">{{ amenityLabels[amenity] }}</span>
-                }
-              </div>
-            }
-            @if (u.availableUnits > 0 && u.active) {
-              <span class="unit-pick-availability">{{ u.availableUnits }} disponibles</span>
-            } @else {
-              <span class="unit-pick-availability sold-out">Sin cupo</span>
-            }
-          </div>
-        </article>
+          <span class="unit-pick-code">{{ u.code }}</span>
+          <span class="unit-pick-type">{{ typeLabels[u.type] }}</span>
+          <span class="unit-pick-price">${{ u.nightlyRate | number: '1.0-0' }} <em>/ noche</em></span>
+          <span class="unit-pick-meta">
+            {{ u.capacity }} personas · {{ u.availableUnits > 0 ? (u.availableUnits + ' disp.') : 'sin cupo' }}
+          </span>
+        </button>
       } @empty {
-        <p>No hay unidades en el catálogo todavía.</p>
+        <p>No hay unidades disponibles todavía.</p>
       }
     </div>
   }
@@ -52,9 +39,9 @@
 <form class="form-panel" #form="ngForm" (ngSubmit)="create()">
   <h3>2. Fechas y huéspedes</h3>
   @if (selectedUnit) {
-    <p class="selected-unit-hint">Unidad seleccionada: <strong>{{ selectedUnit.code }}</strong></p>
+    <p class="selected-unit-hint">Cabaña seleccionada: <strong>{{ selectedUnit.code }}</strong></p>
   } @else {
-    <p class="selected-unit-hint muted">Selecciona una unidad arriba para continuar.</p>
+    <p class="selected-unit-hint muted">Selecciona una cabaña arriba para continuar.</p>
   }
   <div class="form-row">
     <label>
@@ -91,12 +78,13 @@
     </p>
   }
 
-  <button type="submit" class="primary" [disabled]="form.invalid || !canSubmit">Crear reserva</button>
+  <button type="submit" class="primary" [disabled]="form.invalid || !canSubmit">Confirmar reserva</button>
 </form>
 
 @if (loading) {
   <p>Cargando...</p>
 } @else {
+  <h2>Mis reservas</h2>
   <table>
     <thead>
       <tr>

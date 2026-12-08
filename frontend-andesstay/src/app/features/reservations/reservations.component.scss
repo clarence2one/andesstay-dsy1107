@@ -15,12 +15,11 @@
       width: 1.75rem;
       height: 1.75rem;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--color-primary), var(--color-sky));
-      color: #fffdf8;
+      background: var(--color-primary);
+      color: #fff;
       font-family: var(--font-body);
       font-size: 0.8rem;
       font-weight: 800;
-      box-shadow: 0 4px 12px rgba(47, 143, 91, 0.35);
     }
   }
 }
@@ -37,105 +36,90 @@
     width: 1.75rem;
     height: 1.75rem;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--color-accent), var(--color-gold));
-    color: #fffdf8;
+    background: var(--color-accent);
+    color: #fff;
     font-family: var(--font-body);
     font-size: 0.8rem;
     font-weight: 800;
-    box-shadow: 0 4px 12px rgba(224, 122, 63, 0.35);
   }
 }
 
 .unit-picker-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.85rem;
   align-items: stretch;
 }
 
 .unit-pick-card {
-  background: linear-gradient(160deg, var(--color-surface), var(--color-gold-light));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  text-align: left;
+  background: var(--color-surface);
   border: 2px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
   cursor: pointer;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+  font-family: var(--font-body);
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 
   &:hover {
-    transform: translateY(-3px);
-    border-color: var(--color-accent);
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
     box-shadow: var(--shadow-medium);
   }
 
   &.selected {
     border-color: var(--color-primary);
-    box-shadow: var(--ring), var(--shadow-medium);
-    background: linear-gradient(160deg, var(--color-surface), var(--color-primary-light));
+    background: var(--color-primary-light);
+    box-shadow: var(--ring);
   }
 
   &.disabled {
-    opacity: 0.55;
+    opacity: 0.5;
     cursor: not-allowed;
 
     &:hover {
       transform: none;
+      box-shadow: var(--shadow-soft);
+      border-color: var(--color-border);
     }
   }
 
-  app-unit-photo {
-    border-bottom: 1px solid var(--color-border);
-  }
-}
-
-.unit-pick-body {
-  padding: 0.9rem 1rem 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.unit-pick-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-
-  h4 {
-    margin: 0;
-    font-size: 0.98rem;
+  .unit-pick-code {
     font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--color-primary-dark);
   }
-}
 
-.unit-pick-price {
-  font-size: 0.85rem;
-  color: var(--color-accent);
-  font-weight: 800;
-  white-space: nowrap;
-}
+  .unit-pick-type {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
 
-.unit-pick-meta {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 0.85rem;
-}
+  .unit-pick-price {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--color-accent);
 
-.unit-pick-availability {
-  width: fit-content;
-  margin-top: 0.15rem;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background: var(--color-primary-light);
-  border: 1px solid var(--color-success-border);
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: var(--color-primary-dark);
+    em {
+      font-style: normal;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+  }
 
-  &.sold-out {
-    background: var(--color-error-bg);
-    border-color: var(--color-error-border);
-    color: var(--color-error-text);
+  .unit-pick-meta {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
   }
 }
 
@@ -165,12 +149,12 @@
   margin: 0 0 1rem;
   padding: 0.85rem 1rem;
   border-radius: var(--radius);
-  background: linear-gradient(120deg, var(--color-gold-light), var(--color-primary-light));
-  border: 1px solid #ecd59a;
+  background: var(--color-primary-light);
+  border: 1px solid var(--color-success-border);
   font-size: 0.95rem;
 
   strong {
-    color: var(--color-accent);
+    color: var(--color-primary-dark);
     font-family: var(--font-heading);
     font-size: 1.3rem;
   }

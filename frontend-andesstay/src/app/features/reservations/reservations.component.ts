@@ -6,7 +6,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { CurrentUserService } from '../../core/auth/current-user.service';
 import { ReservationsService } from '../../core/services/reservations.service';
 import { CatalogService } from '../../core/services/catalog.service';
-import { UnitPhotoComponent } from '../../core/components/unit-photo/unit-photo.component';
 import {
   NEXT_STATUS,
   PAYMENT_TIMING_LABELS,
@@ -14,12 +13,12 @@ import {
   Reservation,
   ReservationStatus,
 } from '../../core/models/reservation.model';
-import { AMENITY_LABELS, CatalogUnit } from '../../core/models/catalog-unit.model';
+import { AMENITY_LABELS, CatalogUnit, UnitType } from '../../core/models/catalog-unit.model';
 
 @Component({
   selector: 'app-reservations',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, UnitPhotoComponent],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './reservations.component.html',
   styleUrl: './reservations.component.scss',
 })
@@ -28,6 +27,10 @@ export class ReservationsComponent implements OnInit {
   catalogUnits: CatalogUnit[] = [];
   amenityLabels = AMENITY_LABELS;
   paymentTimingLabels = PAYMENT_TIMING_LABELS;
+  typeLabels: Record<UnitType, string> = {
+    HABITACION: 'Habitación',
+    CABANA: 'Cabaña',
+  };
   selectedUnitId: number | null = null;
   loading = true;
   loadingUnits = true;

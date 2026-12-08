@@ -3,9 +3,9 @@
     <div class="brand">AndesStay</div>
     <nav>
       <a routerLink="/dashboard" routerLinkActive="active">Inicio</a>
-      <a routerLink="/reservations" routerLinkActive="active">Reservas</a>
+      <a routerLink="/reservations" routerLinkActive="active">Reservar</a>
       @if (currentUser.hasAnyRole('Admin', 'Operador')) {
-        <a routerLink="/catalog" routerLinkActive="active">Catálogo</a>
+        <a routerLink="/catalog" routerLinkActive="active">Unidades</a>
       }
       @if (currentUser.hasAnyRole('Admin', 'Auditor')) {
         <a routerLink="/audit" routerLinkActive="active">Auditoría</a>
