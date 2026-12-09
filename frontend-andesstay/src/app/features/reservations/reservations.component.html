@@ -59,22 +59,21 @@
   </div>
 
   <div class="payment-timing-row">
-    <span class="amenities-picker-label">¿Cuándo deseas pagar?</span>
+    <span class="amenities-picker-label">Pago</span>
     <label class="radio-option">
       <input type="radio" name="paymentTiming" value="INMEDIATO" [(ngModel)]="draft.paymentTiming" />
       Ahora
     </label>
     <label class="radio-option">
       <input type="radio" name="paymentTiming" value="CHECKIN" [(ngModel)]="draft.paymentTiming" />
-      Al hacer check-in
+      Al check-in
     </label>
   </div>
 
   @if (estimatedTotal !== null) {
     <p class="estimated-total">
-      Total estimado ({{ estimatedNights }} {{ estimatedNights === 1 ? 'noche' : 'noches' }}):
-      <strong>${{ estimatedTotal | number: '1.0-0' }}</strong>
-      <span class="muted"> — el monto final lo confirma el sistema al crear la reserva.</span>
+      Total: <strong>${{ estimatedTotal | number: '1.0-0' }}</strong>
+      <span class="muted"> ({{ estimatedNights }} {{ estimatedNights === 1 ? 'noche' : 'noches' }})</span>
     </p>
   }
 
